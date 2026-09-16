@@ -206,7 +206,6 @@
             font-size: 0.95rem;
         }
 
-        /* 真实进度条 */
         .progress-bar-wrap {
             width: 100%;
             height: 8px;
@@ -253,16 +252,67 @@
             transition: 0.1s;
         }
         .question-word:active { background: #e2efff; }
+
+        .question-sentence {
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: #1d2b3a;
+            line-height: 1.6;
+            margin-bottom: 6px;
+            word-break: break-word;
+            cursor: pointer;
+            display: inline-block;
+            border-bottom: 2px dashed #b9d1e8;
+            padding-bottom: 4px;
+            transition: 0.1s;
+        }
+        .question-sentence:active { background: #e2efff; }
+        .question-sentence .blank {
+            display: inline-block;
+            min-width: 80px;
+            border-bottom: 2.5px solid #1e6bb8;
+            color: #1e6bb8;
+            font-weight: 700;
+            text-align: center;
+            padding: 0 8px;
+        }
+
         .hint {
             font-size: 0.88rem;
             color: #6c839b;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
             display: flex;
             align-items: center;
             gap: 6px;
             flex-wrap: wrap;
+            line-height: 1.5;
         }
         .hint i { font-style: normal; font-size: 1rem; }
+
+        /* 句子模式的中文提示框 */
+        .sentence-tip {
+            background: #eef5ff;
+            border-left: 4px solid #1e6bb8;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            font-size: 0.92rem;
+            color: #1d3e62;
+            line-height: 1.6;
+            display: none;
+        }
+        .sentence-tip.show { display: block; }
+        .sentence-tip .tip-label {
+            font-weight: 700;
+            color: #1e6bb8;
+            margin-right: 4px;
+        }
+        .sentence-tip .tip-answer {
+            color: #7c93aa;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
         .options-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -477,6 +527,21 @@
             border-radius: 10px;
             margin-left: 4px;
         }
+        .word-item .delete-btn {
+            font-size: 1.05rem;
+            padding: 6px 8px;
+            border-radius: 10px;
+            color: #d9534f;
+            background: transparent;
+            cursor: pointer;
+            user-select: none;
+            transition: 0.1s;
+            flex-shrink: 0;
+        }
+        .word-item .delete-btn:active {
+            background: #fde2e2;
+            transform: scale(0.95);
+        }
 
         .import-area {
             margin-top: 14px;
@@ -528,6 +593,95 @@
         .btn-import-secondary:active { background: #ddebfa; }
         .import-hint { font-size: 0.78rem; color: #8ea6bd; margin-top: 6px; line-height: 1.5; }
 
+        .export-area {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed #d3e0ec;
+        }
+        .export-area label {
+            display: block;
+            font-size: 0.85rem;
+            color: #5b7894;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .export-area .export-btns {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .export-area .export-btns button {
+            flex: 1;
+            min-width: 120px;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 16px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            min-height: 48px;
+        }
+        .btn-export-primary {
+            background: #2e9e5b;
+            color: white;
+        }
+        .btn-export-primary:active { background: #248049; }
+        .btn-export-secondary {
+            background: #e9f7ef;
+            color: #1e7a43;
+            border: 1.5px solid #b8e5c9 !important;
+        }
+        .btn-export-secondary:active { background: #d5f0e0; }
+        .export-hint { font-size: 0.78rem; color: #8ea6bd; margin-top: 6px; line-height: 1.5; }
+
+        .export-preview {
+            margin-top: 10px;
+            display: none;
+        }
+        .export-preview.show { display: block; }
+        .export-preview textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px 14px;
+            border: 1.5px solid #b8e5c9;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+            resize: vertical;
+            outline: none;
+            background: #f8fdf9;
+            -webkit-appearance: none;
+            line-height: 1.6;
+        }
+        .export-preview .preview-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .export-preview .preview-actions button {
+            flex: 1;
+            min-width: 100px;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 16px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            min-height: 44px;
+        }
+        .btn-copy {
+            background: #1e6bb8;
+            color: white;
+        }
+        .btn-copy:active { background: #155a9e; }
+        .btn-close-preview {
+            background: #f0f0f0;
+            color: #555;
+        }
+
         .add-word-form { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
         .add-word-form input {
             flex: 1 1 110px;
@@ -554,9 +708,34 @@
         }
         .empty-msg { color: #8ea6bd; text-align: center; font-size: 0.9rem; padding: 16px 0; }
 
+        .export-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .export-tabs button {
+            flex: 1;
+            padding: 8px 4px;
+            border: 1.5px solid #d3e0ec;
+            background: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #5b7894;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .export-tabs button.active {
+            background: #2e9e5b;
+            color: white;
+            border-color: #2e9e5b;
+        }
+        .export-tabs button:active { transform: scale(0.98); }
+
         @media (max-width: 420px) {
             .app { padding: 16px 12px 20px; }
             .question-word { font-size: 1.85rem; }
+            .question-sentence { font-size: 1.2rem; }
             .options-grid { grid-template-columns: 1fr; }
             .button-grid { grid-template-columns: repeat(2, 1fr); }
             .option-btn { padding: 14px 6px; font-size: 1rem; min-height: 54px; }
@@ -566,6 +745,7 @@
         @media (max-width: 340px) {
             .btn { font-size: 0.72rem; padding: 10px 2px; }
             .question-word { font-size: 1.6rem; }
+            .question-sentence { font-size: 1.05rem; }
         }
     </style>
 </head>
@@ -601,7 +781,6 @@
         <div class="progress-box" id="progressDisplay">已掌握 0/0</div>
     </div>
 
-    <!-- 真实学习进度条 -->
     <div class="progress-bar-wrap">
         <div class="progress-bar-fill" id="progressBarFill"></div>
     </div>
@@ -609,6 +788,7 @@
     <div class="practice-card">
         <div class="question-label" id="questionLabel">中译英</div>
         <div class="question-word" id="questionWord" title="点击朗读">点击开始</div>
+        <div class="sentence-tip" id="sentenceTip"></div>
         <div class="hint" id="questionHint">输入英文单词，点击提交</div>
 
         <div class="input-area" id="inputArea">
@@ -633,7 +813,6 @@
         <button class="btn" id="resetBtn">🔄 重置分数</button>
     </div>
 
-    <!-- 额外操作按钮 -->
     <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
         <button class="btn" id="resetProgressBtn" style="flex:1; min-width:140px;">♻️ 重置学习进度（重新学）</button>
     </div>
@@ -661,6 +840,34 @@
                 <button class="btn-import-secondary" id="importReplaceBtn">♻️ 替换全部</button>
             </div>
             <div class="import-hint">支持逗号、制表符或空格分隔。替换将清空现有词库、错题本和进度。</div>
+        </div>
+
+        <div class="export-area">
+            <label>📤 导出单词（复制到剪贴板或保存为文件）</label>
+
+            <div class="export-tabs">
+                <button class="active" data-tab="all" id="tabAll">全部词库</button>
+                <button data-tab="mastered" id="tabMastered">已掌握</button>
+                <button data-tab="wrong" id="tabWrong">错题本</button>
+                <button data-tab="unmastered" id="tabUnmastered">未掌握</button>
+            </div>
+
+            <div class="export-btns">
+                <button class="btn-export-primary" id="exportCopyBtn">📋 复制到剪贴板</button>
+                <button class="btn-export-secondary" id="exportDownloadBtn">💾 下载为文件</button>
+            </div>
+
+            <div class="export-preview" id="exportPreview">
+                <textarea id="exportTextarea" readonly></textarea>
+                <div class="preview-actions">
+                    <button class="btn-copy" id="previewCopyBtn">📋 复制</button>
+                    <button class="btn-close-preview" id="closePreviewBtn">关闭预览</button>
+                </div>
+            </div>
+
+            <div class="export-hint">
+                导出格式：每行"英文,中文"（CSV），可重新导入或备份到其他设备。
+            </div>
         </div>
     </div>
 </div>
@@ -773,15 +980,95 @@
             { word: "rice", meaning: "米饭" }
         ];
 
-        // ==================== 2. 全局状态 ====================
+        // ==================== 2. 句子填空模板 ====================
+        // 每个模板包含：
+        //   en: 英文句子模板，{word} 是空位
+        //   zh: 中文翻译模板，{meaning} 是空位单词的中文
+        //   slotType: 空位词性要求：'noun' 或 'verb'
+        //   tip: 中文提示（告诉用户填什么）
+        //
+        // 设计原则：
+        //   1. 只用日常安全句型，语义绝不会奇怪
+        //   2. 空位只允许两种词性：名词 / 动词原形
+        //   3. 判定时只看词性是否匹配 + 单词是否在词库，不限定唯一答案
+        const SENTENCE_TEMPLATES = [
+            {
+                en: "I see a {word} .",
+                zh: "我看到一个{meaning}。",
+                slotType: "noun",
+                tip: "请填一个名词（如：ball / book / apple 等）"
+            },
+            {
+                en: "This is a {word} .",
+                zh: "这是一个{meaning}。",
+                slotType: "noun",
+                tip: "请填一个名词（如：book / ball / flower 等）"
+            },
+            {
+                en: "I like the {word} .",
+                zh: "我喜欢这个{meaning}。",
+                slotType: "noun",
+                tip: "请填一个名词（如：cake / ball / book 等）"
+            },
+            {
+                en: "Look at the {word} .",
+                zh: "看这个{meaning}。",
+                slotType: "noun",
+                tip: "请填一个名词（如：flower / ball / house 等）"
+            },
+            {
+                en: "I have a {word} .",
+                zh: "我有一个{meaning}。",
+                slotType: "noun",
+                tip: "请填一个名词（如：book / pen / ball 等）"
+            },
+            {
+                en: "It is a {word} .",
+                zh: "它是一个{meaning}。",
+                slotType: "noun",
+                tip: "请填一个名词（如：ball / book / cake 等）"
+            },
+            {
+                en: "I can {word} .",
+                zh: "我能{meaning}。",
+                slotType: "verb",
+                tip: "请填一个动词原形（如：run / jump / walk 等）"
+            },
+            {
+                en: "Let's {word} .",
+                zh: "让我们{meaning}。",
+                slotType: "verb",
+                tip: "请填一个动词原形（如：run / walk / jump 等）"
+            }
+        ];
+
+        // ==================== 3. 常用动词表（用于词性判断） ====================
+        // 词库里没有词性字段，这里用一张表识别动词。
+        // 用户新增单词时，如果不在表里，就当作名词处理。
+        const COMMON_VERBS = new Set([
+            'depend','kiss','call','get','give','blow','wish','match',
+            'work','complete','teach','walk','run','stand','sit','wait',
+            'look','see','talk','say','speak','tell','shake','jump',
+            'fall','fell','wear','remember','forget','remind','excuse',
+            'invite','celebrate','listen','hear','taste','touch','feel',
+            'eat','lock','step','blow','kiss','call','get','give',
+            'love','help','play','read','write','draw','sing','dance',
+            'swim','sleep','cook','clean','open','close','push','pull',
+            'carry','catch','throw','buy','sell','make','take','put'
+        ]);
+
+        function isVerb(word) {
+            return COMMON_VERBS.has(word.toLowerCase());
+        }
+
+        // ==================== 4. 全局状态 ====================
         let allWords = [];
         let wrongWords = [];
-        let masteredWords = [];   // 已掌握单词的英文（小写）
+        let masteredWords = [];
         let score = 0;
         let currentMode = 'zh2en';
         let currentQuestion = null;
         let isReviewingWrong = false;
-        let questionCount = 0;    // 本次会话已答对计数（保留兼容）
         let answered = false;
         let autoNextTimer = null;
         let historyStack = [];
@@ -789,14 +1076,16 @@
         let voiceUnlocked = false;
         let availableVoices = [];
         let selectedVoiceName = '';
+        let exportTab = 'all';
 
-        // ==================== 3. DOM 引用 ====================
+        // ==================== 5. DOM 引用 ====================
         const scoreDisplay = document.getElementById('scoreDisplay');
         const progressDisplay = document.getElementById('progressDisplay');
         const progressBarFill = document.getElementById('progressBarFill');
         const questionLabel = document.getElementById('questionLabel');
         const questionWord = document.getElementById('questionWord');
         const questionHint = document.getElementById('questionHint');
+        const sentenceTip = document.getElementById('sentenceTip');
         const inputArea = document.getElementById('inputArea');
         const answerInput = document.getElementById('answerInput');
         const submitBtn = document.getElementById('submitBtn');
@@ -829,8 +1118,18 @@
         const browserAlertText = document.getElementById('browserAlertText');
         const openBrowserBtn = document.getElementById('openBrowserBtn');
         const ignoreAlertBtn = document.getElementById('ignoreAlertBtn');
+        const exportCopyBtn = document.getElementById('exportCopyBtn');
+        const exportDownloadBtn = document.getElementById('exportDownloadBtn');
+        const exportPreview = document.getElementById('exportPreview');
+        const exportTextarea = document.getElementById('exportTextarea');
+        const previewCopyBtn = document.getElementById('previewCopyBtn');
+        const closePreviewBtn = document.getElementById('closePreviewBtn');
+        const tabAll = document.getElementById('tabAll');
+        const tabMastered = document.getElementById('tabMastered');
+        const tabWrong = document.getElementById('tabWrong');
+        const tabUnmastered = document.getElementById('tabUnmastered');
 
-        // ==================== 4. 环境检测 ====================
+        // ==================== 6. 环境检测 ====================
         function isWeixin() {
             return navigator.userAgent.toLowerCase().indexOf('micromessenger') !== -1;
         }
@@ -845,7 +1144,7 @@
             return true;
         }
 
-        // ==================== 5. localStorage（含掌握进度） ====================
+        // ==================== 7. localStorage ====================
         function saveToStorage() {
             try {
                 localStorage.setItem('wordGame_words', JSON.stringify(allWords));
@@ -888,12 +1187,12 @@
                 score = 0;
             }
             if (!allWords.length) allWords = BUILTIN_WORDS.slice();
-            // 清理：如果 mastered 里有已不存在的单词，删掉
             const wordSet = new Set(allWords.map(w => w.word.toLowerCase()));
             masteredWords = masteredWords.filter(w => wordSet.has(w));
+            wrongWords = wrongWords.filter(w => wordSet.has(w.word.toLowerCase()));
         }
 
-        // ==================== 6. 掌握状态辅助函数 ====================
+        // ==================== 8. 掌握状态 ====================
         function isMastered(word) {
             if (!word) return false;
             return masteredWords.indexOf(word.toLowerCase()) !== -1;
@@ -916,7 +1215,7 @@
             }
         }
 
-        // ==================== 7. 语音引擎 ====================
+        // ==================== 9. 语音引擎 ====================
         function isEnglishVoice(v) {
             if (!v || !v.lang) return false;
             return v.lang.toLowerCase().indexOf('en') === 0;
@@ -1028,14 +1327,106 @@
                 feedbackMsg.className = 'feedback';
                 return;
             }
-            if (currentQuestion) speakWord(currentQuestion.word);
+            if (!currentQuestion) return;
+            // 句子模式：朗读完整句子（用已经填充好的句子）
+            if (currentMode === 'sentence' && currentQuestion._sentence) {
+                const sent = currentQuestion._sentence;
+                // 如果句子已经填了答案，读完整句子；否则读带占位符的版本
+                if (currentQuestion._filledWord) {
+                    speakWord(sent.fullSentenceWith(currentQuestion._filledWord));
+                } else {
+                    speakWord(sent.fullSentenceWith(sent.refWord));
+                }
+            } else {
+                speakWord(currentQuestion.word);
+            }
         }
 
-        // ==================== 8. UI 更新（含真实进度条） ====================
+        // ==================== 10. 句子生成 ====================
+        // 生成一个句子填空题
+        // 返回:
+        //   {
+        //     display: "I see a ___ .",           // 显示用（带 ___）
+        //     refWord: "ball",                     // 参考答案（用于提示和朗读）
+        //     refMeaning: "球",                    // 参考答案的中文
+        //     slotType: "noun",                    // 空位词性要求
+        //     tip: "请填一个名词（如：ball / book / apple 等）",
+        //     fullSentenceWith(word): function     // 用给定单词填充句子
+        //   }
+        // 返回 null 表示词库太小无法生成
+        function buildSentenceFor(wordObj) {
+            const isV = isVerb(wordObj.word);
+
+            // 筛选匹配的模板
+            let candidates = SENTENCE_TEMPLATES.filter(t => {
+                if (t.slotType === 'verb') return isV;
+                if (t.slotType === 'noun') return !isV;
+                return true;
+            });
+            if (!candidates.length) return null;
+
+            const tpl = candidates[Math.floor(Math.random() * candidates.length)];
+
+            // 生成显示用句子（___ 占位）
+            const display = tpl.en.replace(/\{word\}/g, '___');
+            // 生成参考句（用目标词填充）
+            const refFull = tpl.en.replace(/\{word\}/g, wordObj.word);
+            // 生成中文含义
+            const refZh = tpl.zh.replace(/\{meaning\}/g, wordObj.meaning);
+
+            // 填充函数
+            const fullSentenceWith = function(w) {
+                return tpl.en.replace(/\{word\}/g, w);
+            };
+
+            return {
+                display: display,
+                refWord: wordObj.word,
+                refMeaning: wordObj.meaning,
+                refZh: refZh,
+                slotType: tpl.slotType,
+                tip: tpl.tip,
+                fullSentenceWith: fullSentenceWith
+            };
+        }
+
+        // 判断用户输入的单词是否符合空位要求
+        // 返回 { ok: true, wordObj } 或 { ok: false, reason: "..." }
+        function validateSentenceAnswer(input, sentence) {
+            const w = input.trim().toLowerCase();
+            if (!w) return { ok: false, reason: '请输入一个英文单词' };
+
+            // 1. 必须在词库中
+            const wordObj = allWords.find(x => x.word.toLowerCase() === w);
+            if (!wordObj) {
+                return { ok: false, reason: `"${input}" 不在词库中，请换一个词` };
+            }
+
+            // 2. 词性必须匹配
+            const isV = isVerb(wordObj.word);
+            if (sentence.slotType === 'noun' && isV) {
+                return { ok: false, reason: `"${input}" 是动词，这里需要填名词` };
+            }
+            if (sentence.slotType === 'verb' && !isV) {
+                return { ok: false, reason: `"${input}" 不是动词，这里需要填动词原形` };
+            }
+
+            // 3. 简单的语法合理性检查：
+            //    名词不能是 people / men / women / teeth / feet 等复数形式（a ___ 单数）
+            //    这里简单排除一些明显不合语法的复数
+            if (sentence.slotType === 'noun') {
+                const pluralExceptions = ['people','men','women','teeth','feet','parents','clothes','stairs','trousers'];
+                if (pluralExceptions.indexOf(w) !== -1) {
+                    return { ok: false, reason: `"${input}" 是复数或集合名词，不能放在 "a ___" 里` };
+                }
+            }
+
+            return { ok: true, wordObj: wordObj };
+        }
+
+        // ==================== 11. UI 更新 ====================
         function updateScoreAndProgress() {
             scoreDisplay.textContent = score;
-
-            // 计算掌握进度（始终基于全部单词，复习错题时也显示主进度）
             const total = allWords.length;
             const masteredCount = masteredWords.filter(w => {
                 return allWords.some(aw => aw.word.toLowerCase() === w);
@@ -1049,12 +1440,11 @@
             }
             progressDisplay.textContent = label;
 
-            // 进度条
             const percent = total > 0 ? (masteredCount / total) * 100 : 0;
             progressBarFill.style.width = percent + '%';
         }
 
-        // ==================== 9. 题目渲染 ====================
+        // ==================== 12. 题目渲染 ====================
         function renderQuestion() {
             if (!currentQuestion) return;
             if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
@@ -1066,6 +1456,13 @@
             answerInput.disabled = false;
             submitBtn.disabled = false;
             answerInput.value = '';
+
+            // 复位显示
+            questionWord.style.display = 'inline-block';
+            questionWord.classList.remove('question-sentence');
+            questionWord.classList.add('question-word');
+            sentenceTip.classList.remove('show');
+            sentenceTip.innerHTML = '';
 
             if (mode === 'zh2en') {
                 questionLabel.textContent = '中译英';
@@ -1104,6 +1501,46 @@
                 inputArea.style.display = 'none';
                 optionsArea.style.display = 'grid';
                 generateOptions(wordObj, isZhToEnChoice);
+            } else if (mode === 'sentence') {
+                const sent = wordObj._sentence;
+                if (!sent) {
+                    currentQuestion.mode = 'zh2en';
+                    renderQuestion();
+                    return;
+                }
+                questionLabel.textContent = '句子填空（答案开放）';
+                questionWord.style.display = 'inline-block';
+                questionWord.classList.remove('question-word');
+                questionWord.classList.add('question-sentence');
+                const html = sent.display
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/___/g, '<span class="blank">___</span>');
+                questionWord.innerHTML = html;
+
+                // 中文提示框：告诉用户填什么
+                sentenceTip.innerHTML = `
+                    <div><span class="tip-label">💬 提示：</span>${sent.tip}</div>
+                    <div class="tip-answer">例如：填一个表示"${sent.refMeaning}"的单词（参考答案：${sent.refWord}）</div>
+                `;
+                sentenceTip.classList.add('show');
+
+                questionHint.innerHTML = voiceSupported
+                    ? '<i>🔊</i> 点击句子可朗读，填写空白处的单词（答案不唯一）'
+                    : '<i>📝</i> 填写空白处的单词（答案不唯一）';
+                inputArea.style.display = 'flex';
+                optionsArea.style.display = 'none';
+                answerInput.focus();
+                answerInput.placeholder = '输入一个合适的英文单词...';
+                questionWord.onclick = handleSpeakClick;
+
+                // 自动朗读完整句子（用参考答案填充）
+                if (voiceSupported && voiceUnlocked) {
+                    setTimeout(() => {
+                        speakWord(sent.fullSentenceWith(sent.refWord));
+                    }, 200);
+                }
             }
 
             updateScoreAndProgress();
@@ -1161,7 +1598,7 @@
                     if (btn.dataset.correct === '1') btn.classList.add('correct-highlight');
                 });
                 score++;
-                markMastered(correctWordObj.word);   // 标记掌握
+                markMastered(correctWordObj.word);
                 feedbackMsg.textContent = `✅ 正确！ +1分 (${correctWordObj.word} = ${correctWordObj.meaning})`;
                 feedbackMsg.className = 'feedback correct';
                 if (voiceSupported && voiceUnlocked) speakWord(correctWordObj.word);
@@ -1181,27 +1618,73 @@
             }
         }
 
-        // ==================== 10. 输入模式提交 ====================
+        // ==================== 13. 输入模式提交 ====================
         function handleSubmit() {
             if (answered) return;
             if (!currentQuestion) return;
 
-            const userAnswer = answerInput.value.trim().toLowerCase();
+            const mode = currentQuestion.mode;
+            const userAnswer = answerInput.value.trim();
             if (!userAnswer) {
                 feedbackMsg.textContent = '⚠️ 请输入答案';
                 feedbackMsg.className = 'feedback';
                 return;
             }
 
+            // ============ 句子填空：开放答案判定 ============
+            if (mode === 'sentence') {
+                const sent = currentQuestion._sentence;
+                const result = validateSentenceAnswer(userAnswer, sent);
+
+                if (result.ok) {
+                    // 答对
+                    answered = true;
+                    answerInput.disabled = true;
+                    submitBtn.disabled = true;
+                    score++;
+                    markMastered(result.wordObj.word);
+
+                    const filledSentence = sent.fullSentenceWith(result.wordObj.word);
+                    feedbackMsg.innerHTML = `
+                        ✅ 正确！ +1分<br>
+                        <span style="font-size:0.92rem;color:#1b7e3e;">英文：${escapeHtml(filledSentence)}</span><br>
+                        <span style="font-size:0.92rem;color:#1b7e3e;">中文：${escapeHtml(sent.refZh.replace(sent.refMeaning, result.wordObj.meaning))}</span>
+                    `;
+                    feedbackMsg.className = 'feedback correct';
+
+                    if (voiceSupported && voiceUnlocked) {
+                        // 先朗读完整句子
+                        setTimeout(() => speakWord(filledSentence), 100);
+                    }
+                    removeFromWrongBook(result.wordObj.word);
+                    updateScoreAndProgress();
+                    saveToStorage();
+                    if (autoNextTimer) clearTimeout(autoNextTimer);
+                    autoNextTimer = setTimeout(nextQuestion, 2000);
+                } else {
+                    // 答错
+                    feedbackMsg.textContent = `❌ ${result.reason}`;
+                    feedbackMsg.className = 'feedback wrong';
+                    // 记录错题（用参考答案）
+                    const refObj = allWords.find(x => x.word.toLowerCase() === sent.refWord.toLowerCase());
+                    if (refObj) addToWrongBook(refObj);
+                    saveToStorage();
+                    answerInput.value = '';
+                    answerInput.focus();
+                }
+                return;
+            }
+
+            // ============ 其他三种模式：固定答案 ============
             const correct = currentQuestion;
-            const mode = currentQuestion.mode;
+            const lower = userAnswer.toLowerCase();
             let isCorrect = false;
 
             if (mode === 'zh2en') {
-                isCorrect = (userAnswer === correct.word.toLowerCase());
+                isCorrect = (lower === correct.word.toLowerCase());
             } else if (mode === 'en2zh') {
                 const correctZh = correct.meaning.replace(/\s/g, '');
-                const userZh = userAnswer.replace(/\s/g, '');
+                const userZh = lower.replace(/\s/g, '');
                 isCorrect = (userZh === correctZh);
             }
 
@@ -1210,7 +1693,7 @@
                 answerInput.disabled = true;
                 submitBtn.disabled = true;
                 score++;
-                markMastered(correct.word);   // 标记掌握
+                markMastered(correct.word);
                 feedbackMsg.textContent = `✅ 正确！ +1分 (${correct.word} = ${correct.meaning})`;
                 feedbackMsg.className = 'feedback correct';
                 if (voiceSupported && voiceUnlocked) speakWord(correct.word);
@@ -1230,7 +1713,7 @@
             }
         }
 
-        // ==================== 11. 错题本 ====================
+        // ==================== 14. 错题本 ====================
         function addToWrongBook(wordObj) {
             const exists = wrongWords.some(w => w.word === wordObj.word);
             if (!exists) {
@@ -1243,13 +1726,12 @@
             if (i !== -1) { wrongWords.splice(i, 1); saveToStorage(); }
         }
 
-        // ==================== 12. 题目调度（关键：断点续学） ====================
+        // ==================== 15. 题目调度 ====================
         function nextQuestion() {
             if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
 
             let sourceWords;
             if (isReviewingWrong) {
-                // 复习错题：从错题本取
                 sourceWords = wrongWords.slice();
                 if (sourceWords.length === 0) {
                     isReviewingWrong = false;
@@ -1259,14 +1741,13 @@
                     sourceWords = allWords.slice();
                 }
             } else {
-                // 正常学习：只从"未掌握"的单词里抽
                 sourceWords = allWords.filter(w => !isMastered(w.word));
                 if (sourceWords.length === 0) {
-                    // 全部学完了！
                     feedbackMsg.textContent = '🎉 恭喜！所有单词已掌握！可点击"重置学习进度"重新学习。';
                     feedbackMsg.className = 'feedback correct';
                     questionWord.textContent = '全部掌握 🎉';
                     questionHint.textContent = '点击下方"重置学习进度"可以重新学一遍';
+                    sentenceTip.classList.remove('show');
                     inputArea.style.display = 'none';
                     optionsArea.style.display = 'none';
                     updateScoreAndProgress();
@@ -1277,6 +1758,7 @@
             if (!sourceWords.length) {
                 questionWord.textContent = '暂无单词';
                 questionHint.textContent = '请先添加单词';
+                sentenceTip.classList.remove('show');
                 inputArea.style.display = 'none';
                 optionsArea.style.display = 'none';
                 feedbackMsg.textContent = '词库为空，请查看词库并新增单词';
@@ -1292,12 +1774,23 @@
                 if (historyStack.length > 100) historyStack.shift();
             }
 
-            currentQuestion = {
+            const q = {
                 word: wordObj.word,
                 meaning: wordObj.meaning,
                 mode: currentMode
             };
 
+            // 句子模式：生成句子
+            if (currentMode === 'sentence') {
+                const sent = buildSentenceFor(wordObj);
+                if (sent) {
+                    q._sentence = sent;
+                } else {
+                    q.mode = 'zh2en';
+                }
+            }
+
+            currentQuestion = q;
             answered = false;
             renderQuestion();
         }
@@ -1314,11 +1807,21 @@
             renderQuestion();
         }
 
-        // ==================== 13. 模式 / 复习 / 重置 ====================
+        // ==================== 16. 模式切换 ====================
         function toggleMode() {
-            if (currentMode === 'zh2en') { currentMode = 'en2zh'; modeBtn.textContent = '🔁 英译中'; }
-            else if (currentMode === 'en2zh') { currentMode = 'choice'; modeBtn.textContent = '🔁 选择题'; }
-            else { currentMode = 'zh2en'; modeBtn.textContent = '🔁 中译英'; }
+            if (currentMode === 'zh2en') {
+                currentMode = 'en2zh';
+                modeBtn.textContent = '🔁 英译中';
+            } else if (currentMode === 'en2zh') {
+                currentMode = 'choice';
+                modeBtn.textContent = '🔁 选择题';
+            } else if (currentMode === 'choice') {
+                currentMode = 'sentence';
+                modeBtn.textContent = '🔁 句子填空';
+            } else {
+                currentMode = 'zh2en';
+                modeBtn.textContent = '🔁 中译英';
+            }
             historyStack = [];
             nextQuestion();
         }
@@ -1345,7 +1848,6 @@
             nextQuestion();
         }
 
-        // 只重置分数
         function resetScore() {
             if (confirm('确定要重置分数吗？\n（学习进度和错题本不会清空）')) {
                 score = 0;
@@ -1356,7 +1858,6 @@
             }
         }
 
-        // 重置学习进度（清空 mastered）
         function resetLearningProgress() {
             if (!confirm('确定要重置学习进度吗？\n\n所有单词将重新变为"未掌握"，可以重新学一遍。\n错题本和分数保留。')) {
                 return;
@@ -1370,7 +1871,7 @@
             nextQuestion();
         }
 
-        // ==================== 14. 词库管理 ====================
+        // ==================== 17. 词库管理 ====================
         function renderWordList() {
             if (!wordListContainer) return;
             if (allWords.length === 0) {
@@ -1386,12 +1887,15 @@
                         <span class="en">${escapeHtml(item.word)}${mastered ? '<span class="mastered-tag">✓</span>' : ''}</span>
                         <span class="zh">${escapeHtml(item.meaning)}</span>
                         <span class="speaker" title="朗读">🔊</span>
+                        <span class="delete-btn" data-del-word="${escapeHtml(item.word)}" title="删除">🗑️</span>
                     </div>
                 `;
             });
             wordListContainer.innerHTML = html;
+
             wordListContainer.querySelectorAll('.word-item').forEach(el => {
-                el.addEventListener('click', function() {
+                el.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('delete-btn')) return;
                     const word = this.dataset.word;
                     if (!word) return;
                     if (!voiceSupported) {
@@ -1407,6 +1911,41 @@
                     speakWord(word);
                 });
             });
+
+            wordListContainer.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const word = this.dataset.delWord;
+                    if (!word) return;
+                    if (!confirm(`确定要删除单词 "${word}" 吗？\n（会同时从错题本和已掌握中移除）`)) return;
+                    deleteWord(word);
+                });
+            });
+        }
+
+        function deleteWord(word) {
+            const lower = word.toLowerCase();
+            const idx = allWords.findIndex(w => w.word.toLowerCase() === lower);
+            if (idx === -1) return;
+            allWords.splice(idx, 1);
+            const wi = wrongWords.findIndex(w => w.word.toLowerCase() === lower);
+            if (wi !== -1) wrongWords.splice(wi, 1);
+            const mi = masteredWords.indexOf(lower);
+            if (mi !== -1) masteredWords.splice(mi, 1);
+            if (currentQuestion && currentQuestion.word.toLowerCase() === lower) {
+                saveToStorage();
+                renderWordList();
+                updateScoreAndProgress();
+                feedbackMsg.textContent = `🗑️ 已删除单词：${word}`;
+                feedbackMsg.className = 'feedback';
+                nextQuestion();
+                return;
+            }
+            saveToStorage();
+            renderWordList();
+            updateScoreAndProgress();
+            feedbackMsg.textContent = `🗑️ 已删除单词：${word}`;
+            feedbackMsg.className = 'feedback';
         }
 
         function escapeHtml(text) {
@@ -1442,7 +1981,7 @@
             feedbackMsg.className = 'feedback correct';
         }
 
-        // ==================== 15. 一键导入 ====================
+        // ==================== 18. 一键导入 ====================
         function parseImportText(text) {
             const lines = text.split(/\r?\n/);
             const result = [];
@@ -1504,7 +2043,117 @@
             nextQuestion();
         }
 
-        // ==================== 16. 语音解锁 ====================
+        // ==================== 19. 导出功能 ====================
+        function getExportData() {
+            let list;
+            if (exportTab === 'all') list = allWords.slice();
+            else if (exportTab === 'mastered') list = allWords.filter(w => isMastered(w.word));
+            else if (exportTab === 'wrong') list = wrongWords.slice();
+            else if (exportTab === 'unmastered') list = allWords.filter(w => !isMastered(w.word));
+            else list = allWords.slice();
+            list.sort((a, b) => a.word.localeCompare(b.word));
+            return list.map(w => `${w.word},${w.meaning}`).join('\n');
+        }
+
+        function getExportFileName() {
+            const names = { all: '全部词库', mastered: '已掌握', wrong: '错题本', unmastered: '未掌握' };
+            const date = new Date();
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${names[exportTab] || '单词'}_${y}${m}${d}.txt`;
+        }
+
+        function showExportPreview() {
+            const text = getExportData();
+            exportTextarea.value = text || '（没有可导出的单词）';
+            exportPreview.classList.add('show');
+        }
+
+        function doExportCopy() {
+            const text = getExportData();
+            if (!text) {
+                feedbackMsg.textContent = '⚠️ 没有可导出的单词';
+                feedbackMsg.className = 'feedback';
+                return;
+            }
+            copyToClipboard(text).then(() => {
+                feedbackMsg.textContent = `✅ 已复制 ${text.split('\n').length} 个单词到剪贴板`;
+                feedbackMsg.className = 'feedback correct';
+                showExportPreview();
+            }).catch(() => {
+                showExportPreview();
+                feedbackMsg.textContent = '⚠️ 自动复制失败，请手动复制预览框内容';
+                feedbackMsg.className = 'feedback';
+            });
+        }
+
+        function doExportDownload() {
+            const text = getExportData();
+            if (!text) {
+                feedbackMsg.textContent = '⚠️ 没有可导出的单词';
+                feedbackMsg.className = 'feedback';
+                return;
+            }
+            const filename = getExportFileName();
+            downloadTextFile(text, filename);
+            feedbackMsg.textContent = `✅ 已下载：${filename}`;
+            feedbackMsg.className = 'feedback correct';
+        }
+
+        function copyToClipboard(text) {
+            return new Promise((resolve, reject) => {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(resolve).catch(() => {
+                        fallbackCopy(text) ? resolve() : reject();
+                    });
+                } else {
+                    fallbackCopy(text) ? resolve() : reject();
+                }
+            });
+        }
+
+        function fallbackCopy(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return ok;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function downloadTextFile(text, filename) {
+            const blob = new Blob(['\ufeff' + text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function setExportTab(tab) {
+            exportTab = tab;
+            [tabAll, tabMastered, tabWrong, tabUnmastered].forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const map = { all: tabAll, mastered: tabMastered, wrong: tabWrong, unmastered: tabUnmastered };
+            if (map[tab]) map[tab].classList.add('active');
+            if (exportPreview.classList.contains('show')) {
+                exportTextarea.value = getExportData() || '（没有可导出的单词）';
+            }
+        }
+
+        // ==================== 20. 语音解锁 ====================
         function unlockVoice() {
             if (!voiceSupported) return;
             try {
@@ -1524,7 +2173,7 @@
             }, 200);
         }
 
-        // ==================== 17. 浏览器引导 ====================
+        // ==================== 21. 浏览器引导 ====================
         function showBrowserGuide() {
             let msg = '';
             if (isWeixin()) {
@@ -1542,7 +2191,7 @@
             browserAlert.classList.add('show');
         }
 
-        // ==================== 18. 初始化 ====================
+        // ==================== 22. 初始化 ====================
         function init() {
             loadFromStorage();
             updateScoreAndProgress();
@@ -1605,6 +2254,26 @@
             importMergeBtn.addEventListener('click', importMerge);
             importReplaceBtn.addEventListener('click', importReplace);
 
+            tabAll.addEventListener('click', () => setExportTab('all'));
+            tabMastered.addEventListener('click', () => setExportTab('mastered'));
+            tabWrong.addEventListener('click', () => setExportTab('wrong'));
+            tabUnmastered.addEventListener('click', () => setExportTab('unmastered'));
+            exportCopyBtn.addEventListener('click', doExportCopy);
+            exportDownloadBtn.addEventListener('click', doExportDownload);
+            closePreviewBtn.addEventListener('click', function() {
+                exportPreview.classList.remove('show');
+            });
+            previewCopyBtn.addEventListener('click', function() {
+                const text = exportTextarea.value;
+                copyToClipboard(text).then(() => {
+                    feedbackMsg.textContent = '✅ 已复制到剪贴板';
+                    feedbackMsg.className = 'feedback correct';
+                }).catch(() => {
+                    exportTextarea.select();
+                    document.execCommand('copy');
+                });
+            });
+
             prevBtn.addEventListener('click', prevQuestion);
             nextBtn.addEventListener('click', function() {
                 if (!answered && currentQuestion) {
@@ -1615,7 +2284,7 @@
             });
 
             questionWord.addEventListener('click', function() {
-                if (currentQuestion && (currentMode === 'en2zh' || currentMode === 'choice')) {
+                if (currentQuestion && (currentMode === 'en2zh' || currentMode === 'choice' || currentMode === 'sentence')) {
                     handleSpeakClick();
                 }
             });
